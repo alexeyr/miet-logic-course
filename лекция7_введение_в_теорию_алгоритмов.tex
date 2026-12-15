@@ -114,24 +114,22 @@
 \begin{frame}
     \frametitle{WHILE: циклы с условием}
     \begin{itemize}
-        \item В языке WHILE заменим цикл LOOP на
-            \[
-                \texttt{WHILE } x\ne 0 \texttt{ \{ } P \texttt{ \}}.
-            \]
-        \item Перед каждым повторением проверяем текущее значение $x$. Если оно равно нулю, выходим из цикла.
+        \item Вместо LOOP используем \texttt{WHILE} $x\ne 0$ \texttt{\{} $P$ \texttt{\}}. Перед каждым повторением проверяем, что $x\ne 0$.
         \item Когда завершится \texttt{WHILE} $x\ne 0$ \texttt{\{} $x:=x+1$ \texttt{\}}?
+        \pause Только при $x=0$.
+        \item Как имитировать \texttt{LOOP} $x$ \texttt{\{} $P$ \texttt{\}}, если $P$ меняет $x$?
         \pause
-        \item Только при $x=0$.
-        \item Как имитировать на WHILE цикл \texttt{LOOP} $x$ \texttt{\{} $P$ \texttt{\}}, если $P$ может менять $x$?
-        \pause
-        \item Возьмём новый регистр $t$, не используемый в $P$:
-            \par\smallskip\qquad\begin{tabular}{@{}l@{}}
+        \item \parbox[t]{.48\linewidth}{Сохраним начальное значение $x$ в новом регистре $t$, который не используется в $P$:}\hfill
+            \begin{tabular}[t]{@{}l@{}}
                 $t:=x$\\
                 \texttt{WHILE} $t\ne 0$ \texttt{\{}\\
                 \qquad $P$\\
                 \qquad $t:=t\mathbin{\dot{-}}1$\\
                 \texttt{\}}
             \end{tabular}
+        \item Значит, любая функция, вычислимая на LOOP, вычислима и на WHILE. А наоборот?
+        \pause
+        \item Нет: WHILE допускает зацикливание. А если брать только всюду определённые функции? Узнаем в конце лекции.
     \end{itemize}
 \end{frame}
 
