@@ -1,5 +1,6 @@
 \documentclass[10pt]{beamer}
 \input{lecture_preamble.tex}
+\usepackage{tikz}
 
 \title{Теория множеств\\Вполне упорядоченные множества и аксиома выбора}
 \date{\today}
@@ -292,8 +293,53 @@
 
 \begin{frame}
     \frametitle{Структура счётных ординалов (до $\omega^\omega$)}
-    \centering
-    \includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{Omega-exp-omega.svg.png}
+    На каждой следующей строке блок от одного большого штриха
+    до следующего (не включая его) повторяет предыдущую строку
+    без последней точки.
+
+    \colorlet{finiteMark}{.}
+    \definecolor{omegaMark}{RGB}{205,32,38}
+    \definecolor{squareMark}{RGB}{0,89,190}
+    \definecolor{cubeMark}{RGB}{136,40,164}
+    {\centering
+    \begin{tikzpicture}[x=1.98cm,y=1.30cm]
+        \foreach \row/\unit/\twice/\thrice/\limit/\minor/\major/\endmark in {
+            0/1/2/3/\omega/finiteMark/finiteMark/omegaMark,
+            1/\omega/{\omega\cdot2}/{\omega\cdot3}/{\omega^2}/finiteMark/omegaMark/squareMark,
+            2/{\omega^2}/{\omega^2\cdot2}/{\omega^2\cdot3}/{\omega^3}/omegaMark/squareMark/cubeMark} {
+            \begin{scope}[shift={(0,-\row)}]
+                \draw[thin] (0,0) -- (4,0) (4.6,0) -- (5,0);
+                \node at (4.3,0) {$\cdots$};
+                \foreach \k/\labeltext in {0/0,1/\unit,2/\twice,3/\thrice} {
+                    \ifnum\k=0 \colorlet{tickMark}{finiteMark}\else \colorlet{tickMark}{\major}\fi
+                    \draw[tickMark,very thick] (\k,0) -- ++(0,.32)
+                        node[above] {$\labeltext$};
+                    \ifnum\row>0
+                        \begin{scope}[shift={(\k,0)}]
+                            \foreach \t in {.24,.43,.58,.70,.79,.86,.91,.95,.98} {
+                                \draw[\minor,semithick] (\t,0) -- ++(0,.21);
+                            }
+                            \ifnum\row=2
+                                \foreach \a/\w in {0/.24,.24/.19,.43/.15,.58/.12,.70/.09,.79/.07,.86/.05} {
+                                    \foreach \s in {.28,.51,.69,.83,.93}
+                                        \draw[thin] ({\a+\w*\s},0) -- ++(0,.10);
+                                }
+                            \fi
+                        \end{scope}
+                    \fi
+                }
+                \draw[\endmark,very thick] (5,0) -- ++(0,.32)
+                    node[above] {$\limit$};
+            \end{scope}
+        }
+    \end{tikzpicture}\par}
+
+    Продолжая так, получаем
+    $\displaystyle \sup\{\textcolor{omegaMark}{\omega},\textcolor{squareMark}{\omega^2},\textcolor{cubeMark}{\omega^3},\ldots\}=\omega^\omega$.
+    \pause
+
+    Это не последний счётный ординал. Дальше идут
+    $\omega^\omega+1,\ \ldots,\ \omega^{\omega^2}$ и так далее.
 \end{frame}
 
 \begin{frame}
@@ -447,7 +493,7 @@
         \pause
         \item А если брать не все подмножества, а только определимые?
         \pause
-        \item Меняем только шаг к $L_{\alpha+1}$: берём подмножества $L_\alpha$, заданные формулой с параметрами из $L_\alpha$ и кванторами по $L_\alpha$.
+        \item Меняем только шаг к $L_{\alpha+1}$: берём подмножества $L_\alpha$, определимые в структуре $(L_\alpha,\in)$ формулами языка $\{\in\}$ с параметрами из $L_\alpha$.
         \item Получаем конструктивный универсум $L=\bigcup_{\alpha:\Ord}L_\alpha$.
         \pause
         \item Теорема Гёделя: в $L$ верны все аксиомы $\ZFC$ и $\GCH$.
