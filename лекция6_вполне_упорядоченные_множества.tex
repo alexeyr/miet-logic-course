@@ -72,9 +72,9 @@
 \begin{frame}
     \frametitle{Множество фундировано $\Leftrightarrow$  принцип полной \\ индукции}
     \begin{itemize}
-        \item $1 \Rightarrow 3$: Пусть $P(x)$ "--- свойство на $A$, для которого верно \( \forall x ~ (\forall y \prec x ~ P(y)) \to P(x) \), но не \( \forall x ~ P(x) \). Рассмотрим \(B = \{x:A \mid \neg P(x)\} \). Оно непусто. Так как $A$ фундировано, в $B$ есть минимальный элемент $b$. Но тогда \pause $\forall x : A ~ x \prec b \Rightarrow x \notin B \Rightarrow P(x)$ и по предположению ППИ $P(b)$, то есть $b \notin B$. Противоречие!
+        \item $1 \Rightarrow 3$: Пусть выполнено условие ППИ. Если $P(x)$ верно не для всех $x\in A$, то в силу фундированности существует \emph{минимальный контрпример} $b$ \pause (то есть минимальный элемент $\{x:A \mid \neg P(x)\}$). Тогда для всех $y\prec b$ верно \pause $P(y)$, а значит, по условию ППИ верно и \pause $P(b)$. Противоречие!
         \pause
-        \item $3 \Rightarrow 1$: Если $B$ "--- подмножество $A$ без минимального элемента, то рассмотрим \( P(x) \coloneqq x \notin B \). Имеем \((\forall y \prec x ~ P(y)) \Rightarrow (\forall y \prec x ~ y \notin B) \Rightarrow x \notin B \) (иначе $x$ минимальный в $B$) $\Rightarrow P(x)$\pause. По ППИ \( \forall x ~ P(x) \Rightarrow \forall x ~ x \notin B \Rightarrow B \) пусто.
+        \item $3 \Rightarrow 1$: Пусть $B\subseteq A$ непусто. Положим $P(x)\coloneqq x\notin B$. Тогда $\forall x\,P(x)$ ложно, значит, по контрапозиции ППИ существует \pause $b\in A$, для которого $\forall y\prec b~P(y)$, но $\neg P(b)$. То есть \pause $b$ "--- минимальный элемент $B$.
     \end{itemize}
 \end{frame}
 
@@ -173,7 +173,7 @@
         \item Идея доказательства:
         \begin{enumerate}
             \item Рассмотрим все ВУМ $(B,\preccurlyeq_B)$ с $B\subseteq A$. Положим $(B,\preccurlyeq_B)\le (C,\preccurlyeq_C)$, если $B$ "--- начальный отрезок $C$ и любые два элемента $B$ идут в том же порядке, что и в $C$: для всех $x,y\in B$ имеем $x\preccurlyeq_B y\iff x\preccurlyeq_C y$.
-            \item Верхняя грань цепи: объединяем носители и отношения порядка. Почему получаем ВУМ?
+            \item Верхняя грань цепи: объединяем носители и порядки. Почему получаем ВУМ? (Упражнение.)
             \item По лемме Цорна есть максимальное ВУМ $(B^*,\preccurlyeq_{B^*})$.
             \item Если $B^*\ne A$, можно дописать в конец $a\in A\setminus B^*$, что противоречит максимальности. Значит, $B^*=A$.
         \end{enumerate}
@@ -228,8 +228,10 @@
         \item Парадокс Банаха--Тарского: шар в $\mathbb R^3$ можно разбить на пять частей и, перемещая и поворачивая их, собрать два непересекающихся шара такого же радиуса.
         \item Если бы все части были измеримы, суммарный объём не изменился бы. Значит, есть неизмеримые множества.
         \item Если множество $A$ бесконечно, то существует вложение $\N \to A$.
+        \begin{itemize}
+            \item Вполне упорядочим $A$. Каждому $n$ сопоставим наименьший из оставшихся элементов. За конечное число шагов они не закончатся.
+        \end{itemize}
         \item Если бесконечные $A$ и $B$ равномощны и не пересекаются, то $A \cup B \sim A$.
-        \item Если в векторном пространстве нет конечного базиса, то в нём есть бесконечное линейно независимое множество векторов.
     \end{itemize}
 \end{frame}
 
@@ -256,12 +258,13 @@
         \item Изоморфные ВУМ имеют один \emph{порядковый тип}. Представим каждый тип множеством "--- \emph{ординалом}.
         \item Класс всех изоморфных копий непустого ВУМ, как и класс равномощных ему множеств, собственный.
         \pause
-        \item Ординалы образуют наименьший класс $\Ord$ со свойствами:
+        \item $\Ord$ "--- наименьший класс со свойствами:
         \begin{itemize}
             \item $0 = \varnothing$ это ординал.
             \item Если $\alpha$ ординал, то $\alpha + 1 = S(\alpha) = \alpha \cup \{\alpha\}$ тоже ординал.
             \item Если $A$ множество ординалов, то $\sup A = \bigcup_{\alpha\in A}\alpha = \bigcup A$ тоже ординал.
         \end{itemize}
+        \item Для ординалов положим $\alpha < \beta \coloneqq \alpha \in \beta$.
         \item \emph{Предельный ординал} $\lambda$ отличен от $0$ и не имеет непосредственного предшественника. Тогда $\lambda=\sup\{\beta\mid\beta<\lambda\}$.
         \pause
         \item Уже в $\ZF$ каждое ВУМ изоморфно единственному ординалу. Аксиома выбора здесь не нужна.
@@ -296,7 +299,7 @@
 \begin{frame}
     \frametitle{Порядок на ординалах}
     \begin{itemize}
-        \item Положим $\alpha < \beta \coloneqq \alpha \in \beta$. Тогда $\alpha < \beta \Leftrightarrow \alpha \subsetneq \beta$.
+        \item Для ординалов $\alpha < \beta \Leftrightarrow \alpha \subsetneq \beta$.
         \item Каждый ординал равен множеству всех ординалов, меньших него: $\alpha = \{\beta | \beta < \alpha\}$.
         \item Теорема: отношение $\leq$ на ординалах линейно упорядочивает их. В частности, для любых $\alpha,\beta$ имеем $\alpha\subseteq\beta$ или $\beta\subseteq\alpha$.
         \item Более того, ординалы вполне упорядочены: в любом непустом классе (не только множестве) ординалов есть наименьший.
@@ -318,18 +321,19 @@
     \frametitle{Арифметика над ординалами}
     \begin{itemize}
         \item Операции определяем рекурсией по второму аргументу. Ниже $\lambda$ "--- ненулевой предельный ординал.
+        \item Сложение:
         \begin{itemize}
             \item $\alpha + 0 = \alpha$.
             \item $\alpha + S(\beta) = S(\alpha + \beta)$.
             \item $\alpha + \lambda = \sup_{\beta<\lambda}(\alpha+\beta)$.
         \end{itemize}
-        \item
+        \item Умножение:
         \begin{itemize}
             \item $\alpha \cdot 0 = 0$.
             \item $\alpha \cdot S(\beta) = \alpha \cdot \beta + \alpha$.
             \item $\alpha \cdot \lambda = \sup_{\beta<\lambda}(\alpha\cdot\beta)$.
         \end{itemize}
-        \item
+        \item Возведение в степень:
         \begin{itemize}
             \item $\alpha^0 = 1$.
             \item $\alpha^{S(\beta)} = \alpha^\beta \cdot \alpha$.
