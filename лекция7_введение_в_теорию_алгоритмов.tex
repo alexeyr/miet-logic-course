@@ -73,7 +73,7 @@
 \begin{frame}
     \frametitle{LOOP: циклы с заданным числом повторений}
     \begin{itemize}
-        \item Регистры хранят натуральные числа. Вначале во входных регистрах стоят аргументы, в остальных "--- нули. В конце результат берём из $\mathtt{out}$.
+        \item Регистры хранят натуральные числа. Вначале во входных регистрах стоят аргументы, в остальных "--- нули. В конце результат берём из $\ident{out}$.
         \item Виды команд:
             \[
                 x:=0,\quad x:=y,\quad x:=x+1,\quad x:=x\mathbin{\dot{-}}1.
@@ -81,7 +81,7 @@
             Здесь $x\mathbin{\dot{-}}1=\max\{x-1,0\}$.
         \item Команды выполняются по порядку.
         \pause
-        \item Команда \texttt{LOOP} $x$ \texttt{DO} $P$ \texttt{END} выполняет программу $P$ столько раз, сколько было в $x$ при входе в цикл. Циклы можно вкладывать друг в друга.
+        \item Команда \texttt{LOOP} $x$ \texttt{\{} $P$ \texttt{\}} выполняет программу $P$ столько раз, сколько было в $x$ при входе в цикл. Циклы можно вкладывать друг в друга.
         \item Что, если $P$ увеличивает $x$? \pause Число повторений не меняется.
         \item Все циклы завершаются: рассуждаем от внутренних к внешним.
     \end{itemize}
@@ -90,23 +90,23 @@
 \begin{frame}
     \frametitle{Сложение и умножение на LOOP}
     \begin{itemize}
-        \item На входе $x$ и $y$. Как получить в $\mathtt{out}$ сумму $x+y$?
+        \item На входе $x$ и $y$. Как получить в $\ident{out}$ сумму $x+y$?
         \pause
         \item Начнём с $x$ и прибавим единицу $y$ раз:
             \par\smallskip\qquad\begin{tabular}{@{}l@{}}
-                $\mathtt{out}:=x$\\
-                \texttt{LOOP} $y$ \texttt{DO}\\
-                \qquad $\mathtt{out}:=\mathtt{out}+1$\\
-                \texttt{END}
+                $\ident{out}:=x$\\
+                \texttt{LOOP} $y$ \texttt{\{}\\
+                \qquad $\ident{out}:=\ident{out}+1$\\
+                \texttt{\}}
             \end{tabular}
         \item А как получить $x\cdot y$, если нет даже команды сложения?
         \pause
         \item Начнём с нуля и прибавим $x$ ровно $y$ раз:
             \par\smallskip\qquad\begin{tabular}{@{}l@{}}
-                $\mathtt{out}:=0$\\
-                \texttt{LOOP} $y$ \texttt{DO}\\
-                \qquad \texttt{LOOP} $x$ \texttt{DO} $\mathtt{out}:=\mathtt{out}+1$ \texttt{END}\\
-                \texttt{END}
+                $\ident{out}:=0$\\
+                \texttt{LOOP} $y$ \texttt{\{}\\
+                \qquad \texttt{LOOP} $x$ \texttt{\{} $\ident{out}:=\ident{out}+1$ \texttt{\}}\\
+                \texttt{\}}
             \end{tabular}
     \end{itemize}
 \end{frame}
@@ -116,20 +116,21 @@
     \begin{itemize}
         \item В языке WHILE заменим цикл LOOP на
             \[
-                \texttt{WHILE } x\ne 0 \texttt{ DO } P \texttt{ END}.
+                \texttt{WHILE } x\ne 0 \texttt{ \{ } P \texttt{ \}}.
             \]
         \item Перед каждым повторением проверяем текущее значение $x$. Если оно равно нулю, выходим из цикла.
-        \item Когда завершится \texttt{WHILE} $x\ne 0$ \texttt{DO} $x:=x+1$ \texttt{END}?
+        \item Когда завершится \texttt{WHILE} $x\ne 0$ \texttt{\{} $x:=x+1$ \texttt{\}}?
         \pause
-        \item Только при $x=0$. Как имитировать на WHILE цикл \texttt{LOOP} $x$ \texttt{DO} $P$ \texttt{END}, если $P$ может менять $x$?
+        \item Только при $x=0$.
+        \item Как имитировать на WHILE цикл \texttt{LOOP} $x$ \texttt{\{} $P$ \texttt{\}}, если $P$ может менять $x$?
         \pause
         \item Возьмём новый регистр $t$, не используемый в $P$:
             \par\smallskip\qquad\begin{tabular}{@{}l@{}}
                 $t:=x$\\
-                \texttt{WHILE} $t\ne 0$ \texttt{DO}\\
+                \texttt{WHILE} $t\ne 0$ \texttt{\{}\\
                 \qquad $P$\\
                 \qquad $t:=t\mathbin{\dot{-}}1$\\
-                \texttt{END}
+                \texttt{\}}
             \end{tabular}
     \end{itemize}
 \end{frame}
