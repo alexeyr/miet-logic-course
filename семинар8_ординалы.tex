@@ -12,95 +12,228 @@
 \begin{frame}
     \frametitle{Ординалы как множества}
     \begin{itemize}
-        \item $0 = \varnothing$
-        \item $\forall \alpha : \Ord~\alpha + 1 = \alpha \cup \{\alpha\}$
-        \item $\forall A \subset \Ord~\sup A = \bigcup A$
+        \item $0=\varnothing$, $\alpha+1=\alpha\cup\{\alpha\}$. Для любого множества ординалов $A$ имеем $\sup A=\bigcup A$.
         \pause
-        \item Например, $0 = \varnothing; 1 = \{0\} = \{\varnothing\}; 2 = \{0,1\} = \{\varnothing, \{\varnothing\}\}; \ldots$
-        \item $\omega = \{0,1,2,\ldots\}$
+        \item Например, $1=\{0\}$, $2=\{0,1\}$, $\ldots$, $\omega=\{0,1,2,\ldots\}$.
+        \item Для ординалов $\alpha<\beta\Leftrightarrow\alpha\in\beta\Leftrightarrow\alpha\subsetneq\beta$. Поэтому $\alpha=\{\beta\mid\beta<\alpha\}$.
         \pause
-        \item $\alpha < \beta \Leftrightarrow \alpha \subsetneq \beta \Leftrightarrow \alpha \in \beta$
-        \item Всегда $\alpha = \{\beta \mid \beta < \alpha\}$.
+        \item Чему равны $\sup\omega$ и $\sup(\omega+1)$?
         \pause
-        \item $\omega = \sup \omega = \sup \{\alpha | \alpha < \omega\}$. Такой ординал называется предельным.
-        \item Дальше $\omega + 1, \omega + 2, \ldots, \omega \cdot 2, \omega \cdot 2 + 1, \ldots, \omega \cdot 3, \ldots, \omega \cdot 4, \ldots, \omega^2, \ldots$
-        \item $\omega \cdot 2 = \sup \{\omega + 1, \omega +2, \ldots\}$
-        \item $\omega \cdot \omega = \sup \{\omega, \omega \cdot 2, \ldots\}$
+        \item $\sup\omega=\omega$, а $\sup(\omega+1)=\omega$: у множества $\omega+1$ есть наибольший элемент $\omega$.
+        \item Ненулевой ординал $\lambda$ предельный тогда и только тогда, когда $\lambda=\sup\lambda$. Зачем исключать $0$?
+        \pause
+        \item $\sup\varnothing=0$. Другие примеры предельных ординалов: $\omega\cdot2$, $\omega^2$, $\omega^\omega$.
     \end{itemize}
 \end{frame}
 
 \begin{frame}
     \frametitle{Арифметика ординалов}
     \begin{itemize}
-        \item $\alpha + \beta$: порядок на $\alpha \cup \beta'$ (копия $\beta$), все элементы $\alpha$ меньше всех элементов $\beta'$.
+        \item $\alpha+\beta$ "--- порядковый тип суммы ВУМ: на $\alpha\sqcup\beta$ сначала идёт копия $\alpha$, затем копия $\beta$.
+        \item $\alpha\cdot\beta$ "--- порядковый тип $\beta\times\alpha$ с лексикографическим порядком: $\beta$ копий $\alpha$.
         \pause
-        \item $\alpha \cdot \beta$: лексикографический порядок на $\beta \times \alpha$ (сравнить первые элементы, если они равны, сравнить вторые).
-        \pause
-        \item Рекурсивные определения:
+        \item Рекурсия по второму аргументу. Пусть $\lambda$ "--- ненулевой предельный ординал.
         \begin{itemize}
-            \item $\alpha + 0 = \alpha$
-            \item $\alpha + (\beta + 1) = (\alpha + \beta) + 1$
-            \item $\alpha + \sup A = \sup \{\alpha + \beta \mid \beta : A\}$
+            \item $\alpha+0=\alpha$, \quad $\alpha+(\beta+1)=(\alpha+\beta)+1$,\\
+                $\alpha+\lambda=\sup_{\beta<\lambda}(\alpha+\beta)$.
             \pause
-            \item[]
-            \item $\alpha \cdot 0 = 0$
-            \pause            
-            \item $\alpha \cdot (\beta + 1) = \alpha \cdot \beta + \alpha$
+            \item $\alpha\cdot0=0$, \quad $\alpha\cdot(\beta+1)=\alpha\cdot\beta+\alpha$,\\
+                $\alpha\cdot\lambda=\sup_{\beta<\lambda}(\alpha\cdot\beta)$.
             \pause
-            \item $\alpha \cdot \sup A = \sup \{\alpha \cdot \beta \mid \beta : A\}$
-            \pause
-            \item[]
-            \item $\alpha^0 = 1$
-            \pause            
-            \item $\alpha^{\beta + 1} = \alpha ^ \beta \cdot \alpha$
-            \pause
-            \item $\alpha^{\sup A} = \sup \{\alpha ^ \beta \mid \beta : A\}$
+            \item $\alpha^0=1$, \quad $\alpha^{\beta+1}=\alpha^\beta\cdot\alpha$,\\
+                $\alpha^\lambda=\sup_{0<\beta<\lambda}\alpha^\beta$.
         \end{itemize}
+        \pause
+        \item Почему в последней строке $\beta>0$? \pause Иначе при $\alpha=0$ в супремум попало бы $0^0=1$.
     \end{itemize}
 \end{frame}
 
 \begin{frame}
-    \frametitle{Примеры}
+    \frametitle{Сумма и произведение: важен ли порядок?}
     \begin{itemize}
-        \item Рекурсией и напрямую: $\omega + 2$ и $2 + \omega$, $\omega \cdot 2$ и $2 \cdot \omega$.
+        \item Сравните $\omega+2$ и $2+\omega$. Где есть последний элемент?
         \pause
-        \item $(\omega+1)^2 \pause = \omega^2 + \omega + 1$
+        \item $\omega+2=(\omega+1)+1$ заканчивается двумя новыми элементами. А $2+\omega=\sup_{n<\omega}(2+n)=\omega$.
         \pause
-        \item $2^\omega \pause = \omega$. Заметьте, что операции над ординалами не согласуются с операциями над мощностями, кроме конечных чисел.
+        \item Из каких блоков состоят $\omega\cdot2$ и $2\cdot\omega$?
         \pause
-        \item[]
-        \item Примеры выполняющихся свойств:
+        \item $\omega\cdot2=\omega+\omega$ "--- две копии $\omega$. А $2\cdot\omega$ "--- последовательность пар: $2\cdot\omega=\sup_{n<\omega}(2\cdot n)=\omega$.
+        \pause
+        \item Пусть $\lambda=\sup A$, где $A$ "--- непустое множество ординалов. Тогда:
         \begin{itemize}
-            \item $0 + \alpha = \alpha$
-            \item $(\alpha + \beta) + \gamma = \alpha + (\beta + \gamma)$ (и для $\cdot$)
-            \item $\alpha \cdot (\beta + \gamma) = \alpha \cdot \beta + \alpha \cdot \gamma$
-            \item $\beta > \gamma \Rightarrow \alpha + \beta > \alpha + \gamma$
-            \item $\beta > \gamma \Rightarrow \beta + \alpha \geq \gamma + \alpha$
-            \item $\ldots$
+            \item $\alpha+\lambda=\sup_{\beta\in A}(\alpha+\beta)$,
+            \item $\alpha\cdot\lambda=\sup_{\beta\in A}(\alpha\cdot\beta)$,
+            \item $\alpha^\lambda=\sup_{\beta\in A}\alpha^\beta$ при $\alpha>0$.
         \end{itemize}
-        \item Примеры невыполняющихся свойств:
-        \begin{itemize}
-            \item $\alpha + \beta = \beta + \alpha$ (и для $\cdot$)
-            \item $(\beta + \gamma) \cdot \alpha = \beta \cdot \alpha + \gamma \cdot \alpha$
-            \item $\beta > \gamma \Rightarrow \beta + \alpha > \gamma + \alpha$
-            \item $\ldots$            
-        \end{itemize}
+        \item Формулы верны и для непредельных $\lambda$, но полезны для вычислений только при предельном $\lambda$: иначе $\lambda\in A$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Какие законы арифметики сохраняются?}
+    \begin{itemize}
+        \item Коммутативность? \pause Нет ни для сложения, ни для умножения: мы только что видели контрпримеры.
+        \item Ассоциативность? \pause Да, для обеих операций. Например, $(\alpha+\beta)+\gamma=\alpha+(\beta+\gamma)$: порядок трёх блоков один и тот же.
+        \pause
+        \item Можно ли раскрывать скобки с обеих сторон?
+        \pause
+        \item $\alpha(\beta+\gamma)=\alpha\beta+\alpha\gamma$: сначала $\beta$ копий $\alpha$, затем ещё $\gamma$. А для $(\beta+\gamma)\alpha$ найдите контрпример.
+        \pause
+        \item Пусть $\beta<\gamma$. Сохраняется ли строгое неравенство при прибавлении $\alpha$ слева? А справа?
+        \pause
+        \item $\alpha+\beta<\alpha+\gamma$, но $\beta+\alpha\le\gamma+\alpha$: например, $1+\omega=2+\omega$.
+        \pause
+        \item Для степеней верны $\alpha^{\beta+\gamma}=\alpha^\beta\cdot\alpha^\gamma$ и $(\alpha^\beta)^\gamma=\alpha^{\beta\cdot\gamma}$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Трансфинитная индукция: $0+\alpha=\alpha$}
+    \begin{itemize}
+        \item По определению $\alpha+0=\alpha$. А почему $0+\alpha=\alpha$?
+        \pause
+        \item Докажем это для произвольного $\alpha$, предполагая, что $0+\beta=\beta$ для всех $\beta<\alpha$. Какие случаи возможны?
+        \pause
+        \item Нуль: $0+0=0$ по определению сложения.
+        \pause
+        \item Следующий ординал: $\alpha=\beta+1$. Тогда
+            \[
+                0+(\beta+1)=(0+\beta)+1 \pause =\beta+1.
+            \]
+        \pause
+        \item Предельный ординал: $\alpha=\lambda$. Тогда
+            \[
+                0+\lambda=\sup_{\beta<\lambda}(0+\beta) \pause =\sup_{\beta<\lambda}\beta \pause =\lambda.
+            \]
+        \item В каких переходах мы использовали предположение индукции, а в каких "--- определения?
     \end{itemize}
 \end{frame}
 
 \begin{frame}
     \frametitle{Нормальная форма Кантора}
     \begin{itemize}
-        \item Нормальная форма Кантора: любое $\alpha$ единственным образом представляется как $\omega^{\beta_1} \cdot c_1 + \ldots + \omega^{\beta_k} \cdot c_k$, где:
-        \begin{itemize}
-            \item $k \in \mathbb{N}$
-            \item $c_i \in \mathbb{N}$, $c_i \geq 1$
-            \item $\beta_i \in \Ord$, $\beta_1 > \beta_2 > \ldots > \beta_k \geq 0$
-        \end{itemize}
+        \item Каждый ненулевой ординал $\alpha$ единственным образом представляется в виде
+            \[
+                \alpha=\omega^{\beta_1}\cdot c_1+\cdots+\omega^{\beta_k}\cdot c_k,
+            \]
+            где $k$ и $c_i$ "--- положительные натуральные числа, а $\beta_1>\ldots>\beta_k$ "--- ординалы.
+        \item Для $0$ берём пустую сумму ($k=0$).
         \pause
-        \item $\varepsilon_0 = \sup \{\omega, \omega^\omega, \omega^{\omega^\omega}, \ldots\}$
-        \item $\omega^{\varepsilon_0} = \pause \varepsilon_0$ (и это минимальный такой ординал).
-        \item Дальше эта иерархия продолжается неограниченно.
+        \item Какие слагаемые скрыты в записи $\omega^2+\omega\cdot3+5$?
+        \pause
+        \item $\omega^2\cdot1+\omega^1\cdot3+\omega^0\cdot5$. Коэффициенты стоят \emph{справа} от степеней $\omega$.
+        \item Показатель может быть бесконечным: например, в $\omega^{\omega\cdot2+1}\cdot2$ показатель $\beta_1=\omega\cdot2+1$, а коэффициент $c_1=2$.
+        \pause
+        \item А $\omega+\omega^2$ уже в нормальной форме? \pause Нет: показатели должны убывать. Как исправить запись?
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Сложение в нормальной форме Кантора}
+    \begin{itemize}
+        \item Как привести $\omega+\omega^2$ к нормальной форме?
+        \pause
+        \item $\omega+\omega^2=\pause\sup_{n<\omega}(\omega+\omega\cdot n)=\pause\sup_{n<\omega}\omega\cdot(1+n)=\pause\omega^2$.
+        \pause
+        \item Если $\beta<\gamma$ и $c,d$ "--- положительные натуральные числа, то $\omega^\beta\cdot c+\omega^\gamma\cdot d=\omega^\gamma\cdot d$.
+        \item Как сложить $(\omega^2+\omega\cdot3+5)+(\omega\cdot2+7)$?
+        \pause
+        \item По ассоциативности получаем\\
+            $\omega^2+\omega\cdot3+(5+\omega\cdot2)+7$.
+        \pause
+        \item Так как $5+\omega\cdot2=\omega\cdot2$, получаем\\
+            $\omega^2+\omega\cdot3+\omega\cdot2+7=\omega^2+\omega\cdot5+7$.
+        \pause
+        \item Правило: если справа старший показатель $\gamma$, то слева отбрасываем все члены с показателями меньше $\gamma$. Если слева есть член с показателем $\gamma$, складываем коэффициенты.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Умножение на $\omega$}
+    \begin{itemize}
+        \item Пусть $\alpha=\omega+1$. Чему равны $\alpha\cdot2$ и $\alpha\cdot3$?
+        \pause
+        \item $\alpha\cdot2=(\omega+1)+(\omega+1)=\omega\cdot2+1$.
+        \item $\alpha\cdot3=(\omega\cdot2+1)+(\omega+1)=\omega\cdot3+1$.
+        \pause
+        \item Для любого $0<n<\omega$ имеем $\alpha\cdot n=\omega\cdot n+1$. Как теперь найти $\alpha\cdot\omega$?
+        \pause
+        \item Сравним конечные произведения с кратными $\omega$:
+            \[
+                \omega\cdot n\le\alpha\cdot n<\omega\cdot(n+1).
+            \]
+        \pause
+        \item У обеих границ супремум равен $\omega^2$. Значит,
+            \[
+                (\omega+1)\cdot\omega=\sup_{n<\omega}(\omega+1)\cdot n=\omega^2.
+            \]
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Конечные степени}
+    \begin{itemize}
+        \item Вычислим $(\omega+1)^2$. Какие скобки можно раскрыть?
+        \pause
+        \item $(\omega+1)^2=(\omega+1)\cdot\omega+(\omega+1)$ \pause $=\omega^2+\omega+1$.
+        \pause
+        \item А чему равно $(\omega+1)^3$? Сначала найдём $(\omega^2+\omega+1)\cdot\omega$.
+        \pause
+        \item Из $\omega^2\le\omega^2+\omega+1<\omega^2\cdot2$ получаем
+            \[
+                \omega^3\le(\omega^2+\omega+1)\cdot\omega
+                \le\omega^2\cdot(2\cdot\omega)=\omega^3.
+            \]
+        \pause
+        \item $(\omega+1)^3=(\omega+1)^2\cdot\omega+(\omega+1)^2$\\
+            $\phantom{(\omega+1)^3}=\omega^3+\omega^2+\omega+1$.
+        \pause
+        \item Упражнение: докажите по индукции, что $(\omega+1)^n=\omega^n+\cdots+\omega^1+\omega^0$ для всех $n\in\N$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Предельные степени}
+    \begin{itemize}
+        \item Чему равно $2^\omega$ в арифметике ординалов?
+        \pause
+        \item $2^\omega=\sup_{0<n<\omega}2^n=\omega$: степени двойки конечны и не ограничены в $\N$.
+        \item А для мощностей $2^{\aleph_0}=\mathfrak c>\aleph_0$.
+        \pause
+        \item Вычислим $(\omega^2+1)^\omega$. Между какими степенями $\omega$ можно заключить основание?
+        \pause
+        \item $\omega^2\le\omega^2+1<\omega^3$. Для каждого $0<n<\omega$
+            \[
+                \omega^{2\cdot n}\le(\omega^2+1)^n\le\omega^{3\cdot n}.
+            \]
+        \pause
+        \item И $2\cdot n$, и $3\cdot n$ пробегают неограниченные в $\N$ множества. Супремум с обеих сторон равен $\omega^\omega$.
+        \pause
+        \item Значит, $(\omega^2+1)^\omega=\omega^\omega$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Всегда ли показатели меньше ординала?}
+    \begin{itemize}
+        \item Если $\alpha=\omega^\beta$, обязательно ли $\beta<\alpha$?
+        \pause
+        \item Положим $a_0=\omega$, $a_{n+1}=\omega^{a_n}$. Получаем
+            \[
+                \varepsilon_0=\sup_{n<\omega}a_n
+                =\sup\{\omega,\omega^\omega,\omega^{\omega^\omega},\ldots\}.
+            \]
+        \pause
+        \item Что произойдёт при возведении $\omega$ в эту степень?
+        \pause
+        \item $\omega^{\varepsilon_0}=\sup_{n<\omega}\omega^{a_n}
+            =\sup_{n<\omega}a_{n+1}=\varepsilon_0$: пропуск первого члена не меняет супремум возрастающей последовательности.
+        \item Итак, нормальная форма Кантора для $\varepsilon_0$ "--- \pause $\omega^{\varepsilon_0}\cdot1$. Показатель равен самому ординалу.
+        \pause
+        \item Почему это наименьшее решение $\omega^\alpha=\alpha$?
+        \pause
+        \item Любое решение $\alpha$ положительно, поэтому $\omega\le\omega^\alpha=\alpha$. Если $a_n\le\alpha$, то $a_{n+1}\le\omega^\alpha=\alpha$.
+        \item Значит, $\varepsilon_0=\sup_{n<\omega}a_n\le\alpha$.
     \end{itemize}
 \end{frame}
 
